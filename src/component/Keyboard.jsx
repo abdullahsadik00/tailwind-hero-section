@@ -2,8 +2,8 @@ import React from "react";
 
 const Keyboard = () => {
   return (
-    <div className="flex flex-col items-center justify-center bg-neutral-900">
-      <div className="h-[320px] w-[830px] overflow-hidden rounded-lg bg-zinc-800/80 p-2 pb-4">
+    <div className="flex flex-col items-center justify-center dark:bg-neutral-900 bg-neutral-100">
+      <div className="h-[320px] w-[830px] overflow-hidden rounded-lg bg-zinc-800/80 daark:bg-zinc-800/80 p-2 pb-4">
         {/* first row */}
         <div className="flex shrink-0 gap-2">
           <div className="flex h-12 w-12 flex-1 cursor-pointer flex-col content-end items-start justify-end gap-1 rounded-lg border border-gray-200/50 bg-neutral-900 text-2xl font-semibold text-white shadow-lg shadow-gray-200/90 transition duration-200 ease-in-out select-none hover:scale-95 hover:shadow-none">
