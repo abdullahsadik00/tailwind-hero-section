@@ -5,6 +5,7 @@ import "./App.css";
 import Hero1 from "./component/Hero1";
 import Keyboard from "./component/Keyboard";
 import Card from "./component/Card";
+import Grid_Component from "./component/Grid_Component";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -18,6 +19,7 @@ function App() {
       <div className="bg-background text-foreground h-screen">
         <Card/>
       </div>
+      <Grid_Component />
     </div>
   );
 }
