@@ -11,7 +11,7 @@ function App() {
   const [count, setCount] = useState(0);
 
   return (
-    <div className="item-center flex h-full flex-col bg-neutral-900 [--pattern-fg:var(--color-neutral-800)]/5 selection:bg-neutral-700 selection:text-neutral-300">
+    <div className="item-center flex h-full overflow-hidden flex-col bg-neutral-900 [--pattern-fg:var(--color-neutral-800)]/5 selection:bg-neutral-700 selection:text-neutral-300">
       <Hero1 />
       <div className="mb-20">
         <Keyboard />
