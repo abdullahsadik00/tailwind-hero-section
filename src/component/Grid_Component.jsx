@@ -1,6 +1,47 @@
 import React from 'react'
 import { cn } from '../utils/utils'
 
+const MainSkeleton = () => {
+    const chat = [
+        { role: 'user', content: 'Hello, how are you?' },
+        { role: 'assistant', content: 'I am fine, thank you!' },
+        { role: 'user', content: 'What can you do?' },
+        { role: 'assistant', content: 'I can help you with various tasks.' }
+    ]
+    const UserMessage = ({ text }) => {
+        return (
+            <div className=' flex justify-end '>
+                <div className='flex items-center p-2 gap-2 bg-emerald-500 rounded-tr-full rounded-tl-full rounded-bl-full rounded-br-lg'>
+                    <p className='text-sm text-white'>
+                        {text}
+                    </p>
+                    <div className='size-4 bg-gradient-to-r from-red-500 to bg-red-500' /></div>
+
+            </div>
+            )
+    }
+    const AIMessage = ({ text }) => {
+        return (
+            <div className=' flex justify-start '>
+        <div className='p-2 flex justify-start items-start gap-2 bg-blue-500 rounded-tr-full rounded-tl-full rounded-br-full rounded-bl-2xl'>
+            <div className='size-4 bg-gradient-to-r from-blue-300 to bg-yellow-300' />
+            <p className='text-sm text-white'>
+                {text}
+            </p>
+            </div>
+        </div>)
+    }
+    return (<div className='h-full w-full bg-gray-200 p-4'>
+        {chat.map((message, index) => {
+            if (message.role === 'user') {
+                return <UserMessage key={index} text={message.content} />
+            } else {
+                return <AIMessage key={index} text={message.content} />
+            }
+        })}
+    </div>)
+}
+
 const Grid_Component = () => {
     return (
         <div className="max-w-5xl mx-auto border-x border-neutral-200 bg-gray-100 min-h-screen py-20">
@@ -26,7 +67,7 @@ const Grid_Component = () => {
                         This is a description of the card. It provides additional information about the content of the card.
                     </CardDescription>
                     <CardSkeleton>
-                        <div className="h-full w-full"></div>
+                        <MainSkeleton />
                     </CardSkeleton>
                 </Card>
                 <Card className="md:col-span-2">
@@ -83,17 +124,17 @@ const CardDescription = ({ children, className }) => {
 
 const CardSkeleton = ({ children }) => {
     return (
-        <div 
-        // style={{ backgroundImage:'radial-gradient(black 1px, transparent 1px)', backgroundSize: '10px 10px' }}
-        className={cn( "w-full h-60 overflow-hidden my-4 rounded-lg bg-gray-50",
-            "bg-[radial-gradient(var(--color-neutral-200)_1px,_transparent_1px)]",
-            "bg-[length:10px_10px]",
-            // "[mask-image:radial-gradient(circle_at_center,white,transparent)]",
-            "mask-radial-from-1%"
-        )}> 
-        {/* animate-pulse */}
+        <div
+            // style={{ backgroundImage:'radial-gradient(black 1px, transparent 1px)', backgroundSize: '10px 10px' }}
+            className={cn("w-full h-60 overflow-hidden my-4 rounded-lg bg-gray-50",
+                "bg-[radial-gradient(var(--color-neutral-200)_1px,_transparent_1px)]",
+                "bg-[length:10px_10px]",
+                // "[mask-image:radial-gradient(circle_at_center,white,transparent)]",
+                "mask-radial-from-1%"
+            )}>
+            {/* animate-pulse */}
             {/* <div className="h-full w-full"> */}
-                {children}
+            {children}
             {/* </div> */}
         </div>
     );
